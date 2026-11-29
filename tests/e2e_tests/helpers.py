@@ -15,7 +15,7 @@ EXPIRED_COOKIES_MESSAGE = (
 
 
 def login(session: requests.Session, base_url: str, cookies: dict) -> requests.Response:
-    """Log in through the web form and fail loudly if Deezer rejects the cookies."""
+    """Se connecte via le formulaire web et échoue explicitement si Deezer rejette les cookies."""
     response = session.post(
         f"{base_url}/login",
         data=cookies,

@@ -39,7 +39,7 @@ def validation_error():
 
 
 class SecretCookies(dict):
-    """Dict whose repr hides the values, so pytest tracebacks never print the cookies."""
+    """Dict dont le repr masque les valeurs, pour que les tracebacks pytest n'affichent jamais les cookies."""
 
     def __repr__(self):
         return "{" + ", ".join(f"'{key}': '***'" for key in self) + "}"

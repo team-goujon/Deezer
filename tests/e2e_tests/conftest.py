@@ -10,7 +10,7 @@ from tests.e2e_tests.helpers import BASE_URL, login
 
 @pytest.fixture(scope="session")
 def live_app():
-    """Wait for the already-running application before validating it."""
+    """Attend que l'application déjà lancée réponde avant de la tester."""
     deadline = time.monotonic() + 30
     last_error = None
     while time.monotonic() < deadline:
@@ -32,7 +32,7 @@ def live_app():
 
 @pytest.fixture
 def logged_in_session(live_app, deezer_cookies):
-    """A requests session already authenticated on the running app."""
+    """Session requests déjà authentifiée sur l'application lancée."""
     session = requests.Session()
     response = login(session, live_app, deezer_cookies)
     assert response.url == f"{live_app}/", f"Login did not land on the menu: {response.url}"
@@ -42,9 +42,9 @@ def logged_in_session(live_app, deezer_cookies):
 
 @pytest.fixture
 def temp_playlist_name(flask_app, full_auth):
-    """Unique playlist name; any playlist with this name is deleted from Deezer afterwards.
+    """Nom de playlist unique ; toute playlist portant ce nom est supprimée de Deezer après le test.
 
-    Use it for tests that save a playlist on the real test account.
+    À utiliser pour les tests qui enregistrent une playlist sur le vrai compte de test.
     """
     from service import DeezerService
 
