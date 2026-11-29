@@ -66,6 +66,9 @@ def test_user_can_login_with_deezer_cookies(live_app, deezer_cookies):
     )
 
     assert response.status_code == 200
-    assert response.url == f"{live_app}/login"
-    assert "Login - Deezer Service by Goujon" in response.text
-    assert "One-click login (recommended)" in response.text
+    assert response.url == f"{live_app}/", (
+        "Login did not reach the menu. If the page says 'Invalid cookies', "
+        "the DEEZER_ARL / DEEZER_SID secrets have expired and must be refreshed."
+    )
+    assert "New playlist" in response.text
+    assert "Edit existing playlist" in response.text
