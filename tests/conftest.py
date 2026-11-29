@@ -38,6 +38,13 @@ def validation_error():
         return e
 
 
+class SecretCookies(dict):
+    """Dict whose repr hides the values, so pytest tracebacks never print the cookies."""
+
+    def __repr__(self):
+        return "{" + ", ".join(f"'{key}': '***'" for key in self) + "}"
+
+
 @pytest.fixture
 def deezer_cookies():
     """Charge les cookies depuis les variables d'environnement."""
@@ -45,7 +52,7 @@ def deezer_cookies():
     sid = os.environ.get("DEEZER_SID")
     if not arl or not sid:
         pytest.skip("DEEZER_ARL et DEEZER_SID requis pour ce test")
-    return {"arl": arl, "sid": sid}
+    return SecretCookies(arl=arl, sid=sid)
 
 
 @pytest.fixture
